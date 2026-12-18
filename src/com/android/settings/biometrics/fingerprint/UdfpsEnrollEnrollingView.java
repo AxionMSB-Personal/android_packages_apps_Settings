@@ -54,6 +54,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.settings.R;
+import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.flags.Flags;
 import com.android.systemui.biometrics.UdfpsUtils;
 import com.android.systemui.biometrics.shared.model.UdfpsOverlayParams;
@@ -68,8 +69,6 @@ import java.util.Locale;
  * View for udfps enrolling.
  */
 public class UdfpsEnrollEnrollingView extends GlifLayout {
-
-    private static final float LOW_UDFPS_THRESHOLD = 0.93f;
 
     private final UdfpsUtils mUdfpsUtils;
     private final Context mContext;
@@ -86,6 +85,7 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
     private AccessibilityManager mAccessibilityManager;
 
     private ObjectAnimator mHeaderScrollAnimator;
+    private boolean mIsUdfpsLocationLow;
 
     public UdfpsEnrollEnrollingView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -274,6 +274,7 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
             UdfpsEnrollHelper udfpsEnrollHelper,
             AccessibilityManager accessibilityManager) {
         mAccessibilityManager = accessibilityManager;
+        mIsUdfpsLocationLow = BiometricUtils.isUdfpsLocationLow(mContext, udfpsProps);
         initUdfpsEnrollView(udfpsProps, udfpsEnrollHelper);
 
         if (!mIsLandscape) {
@@ -287,12 +288,20 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
 
     @Override
     public int getFooterBackgroundColor() {
-        return isUdfpsLocationLow() ? Color.TRANSPARENT : super.getFooterBackgroundColor();
+        return mIsUdfpsLocationLow && !mIsLandscape
+                ? Color.TRANSPARENT : super.getFooterBackgroundColor();
+    }
+
+    @Override
+    public int getFooterBarMoreToScrollBackgroundColor() {
+        return mIsUdfpsLocationLow && !mIsLandscape
+                ? Color.TRANSPARENT : super.getFooterBarMoreToScrollBackgroundColor();
     }
 
     @Override
     public int getFooterBackgroundColorFromStyle() {
-        return isUdfpsLocationLow() ? Color.TRANSPARENT : super.getFooterBackgroundColorFromStyle();
+        return mIsUdfpsLocationLow && !mIsLandscape
+                ? Color.TRANSPARENT : super.getFooterBackgroundColorFromStyle();
     }
 
     void setSecondaryButtonBackground(@ColorInt int color) {
@@ -316,19 +325,8 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         });
     }
 
-    /** Whether the sensor sits low enough in portrait for the footer bar to overlap it. */
-    private boolean isUdfpsLocationLow() {
-        if (mIsLandscape || mUdfpsEnrollView == null) {
-            return false;
-        }
-        final UdfpsOverlayParams params = mUdfpsEnrollView.getOverlayParams();
-        return params != null && params.getNaturalDisplayHeight() > 0
-                && params.getSensorBounds().bottom
-                        > params.getNaturalDisplayHeight() * LOW_UDFPS_THRESHOLD;
-    }
-
     void adjustFooterButtonForLowUdfps() {
-        if (!isUdfpsLocationLow()) {
+        if (!mIsUdfpsLocationLow || mIsLandscape) {
             return;
         }
 

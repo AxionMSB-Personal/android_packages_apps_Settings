@@ -34,6 +34,7 @@
 
     <!-- Black theme for dark mode -->
     <string name="berry_black_theme_title">Pure black</string>
+    <string name="berry_black_theme_purpose" translatable="false">Whether the pure dark theme is enabled</string>
     <string name="berry_black_theme_summary">Pure black background for dark theme</string>
 
     <!-- Device Info screen. LineageOS legal. -->
@@ -55,6 +56,9 @@
     <string name="double_tap_to_sleep_mode_status_bar">Status bar only</string>
     <string name="double_tap_to_sleep_mode_lockscreen">Lock screen only</string>
     <string name="double_tap_to_sleep_mode_all">Status bar and lock screen</string>
+    <!-- Double tap to sleep on status bar or lockscreen -->
+    <string name="status_bar_double_tap_to_sleep_title">Tap to sleep</string>
+    <string name="status_bar_double_tap_to_sleep_summary">Double-tap on the status bar or lockscreen to turn off the display</string>
 
     <!-- High touch polling rate -->
     <string name="high_touch_polling_rate_title">High touch polling rate</string>
@@ -240,4 +244,8 @@
     <string name="doze_gesture_ambient_summary">Show Ambient Display instead of fully waking the screen up</string>
     <string name="gesture_wake_ambient">Show Ambient</string>
     <string name="gesture_wake">Fully wake</string>
+    <!-- Face enrollment posture guidance (devices that require a specific posture) -->
+    <string name="face_enrolling_close_to_continue">Fold phone during setup</string>
+    <string name="face_enrolling_close_to_continue_description">The phone must be folded to set up or use Face Unlock</string>
+    <string name="face_enrolling_do_it_later">Do it later</string>
 </resources>
