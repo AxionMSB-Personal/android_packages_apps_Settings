@@ -21,6 +21,7 @@ import androidx.annotation.StringRes
 import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.datastore.SettingsSecureStore
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
+import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
 import com.android.settingslib.metadata.SwitchPreference
 
 open class InCallVibrationSwitchPreference(
@@ -47,6 +48,10 @@ open class InCallVibrationSwitchPreference(
     override fun storage(context: Context): KeyValueStore = store
 
     override fun dependencies(context: Context) = arrayOf(mainSwitchPreferenceKey)
+
+    override val availabilityDescription = "The device must have a vibrator."
+
+    override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
 
     override fun isAvailable(context: Context) = context.hasVibrator
 
