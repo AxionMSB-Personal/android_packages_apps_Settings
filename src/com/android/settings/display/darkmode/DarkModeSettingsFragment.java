@@ -199,7 +199,7 @@ public class DarkModeSettingsFragment extends DashboardFragment {
                     : new BaseSearchIndexProvider(R.xml.dark_mode_settings) {
                         @Override
                         protected boolean isPageSearchEnabled(Context context) {
-                            return !context.getSystemService(PowerManager.class).isPowerSaveMode();
+                            return true;
                         }
                     };
 

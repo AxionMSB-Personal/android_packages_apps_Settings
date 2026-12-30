@@ -112,9 +112,7 @@ class DarkModeSchedulePreference(
         preference.onPreferenceChangeListener = this
     }
 
-    override fun isEnabled(context: Context): Boolean =
-        if (Flags.allowToEnterDarkThemeSettingsWhenBatterySaver()) !context.isPowerSaveMode()
-        else context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == false
+    override fun isEnabled(context: Context): Boolean = true
 
     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
         if (newValue == (preference as DropDownPreference).value) {

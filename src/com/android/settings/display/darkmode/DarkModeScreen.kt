@@ -149,13 +149,7 @@ abstract class BaseDarkModeScreen(context: Context, val isUiOnly: Boolean) :
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
         if (preference is DarkModePreference) preference.setCatalystEnabled(true)
-        if (Flags.allowToEnterDarkThemeSettingsWhenBatterySaver()) {
-            (preference as? PrimarySwitchPreference)?.apply {
-                // Disable the switch during power save mode, but allow users to enter the Settings
-                // page for the Dark theme option selection.
-                isSwitchEnabled = !context.isPowerSaveMode()
-            }
-        }
+        (preference as? PrimarySwitchPreference)?.isSwitchEnabled = true
     }
 
     override fun onStart(context: PreferenceLifecycleContext) {
@@ -175,25 +169,17 @@ abstract class BaseDarkModeScreen(context: Context, val isUiOnly: Boolean) :
         }
     }
 
-    override fun isEnabled(context: Context) =
-        if (Flags.allowToEnterDarkThemeSettingsWhenBatterySaver()) true
-        else !context.isPowerSaveMode()
+    override fun isEnabled(context: Context) = true
 
-    override fun getEnabledDescription() = if (Flags.allowToEnterDarkThemeSettingsWhenBatterySaver()) "Always enabled." else "Battery saver must be turned off."
+    override fun getEnabledDescription() = "Always enabled."
 
-    override fun getEnabledStability() = if (Flags.allowToEnterDarkThemeSettingsWhenBatterySaver()) PreconditionStability.STABLE_UNTIL_APK_UPDATE else PreconditionStability.UNSTABLE
+    override fun getEnabledStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
 
-    override fun isIndexable(context: Context) =
-        Flags.catalystDarkUiMode() &&
-            (Flags.allowToEnterDarkThemeSettingsWhenBatterySaver() || !context.isPowerSaveMode())
+    override fun isIndexable(context: Context) = Flags.catalystDarkUiMode()
 
     override fun getSummary(context: Context): CharSequence? {
         val active = darkModeStorage.getBoolean(key) == true
-        return when {
-            !context.isPowerSaveMode() -> AutoDarkTheme.getStatus(context, active)
-            active -> context.getString(R.string.dark_ui_mode_disabled_summary_dark_theme_on)
-            else -> context.getString(R.string.dark_ui_mode_disabled_summary_dark_theme_off)
-        }
+        return AutoDarkTheme.getStatus(context, active)
     }
 
     companion object {

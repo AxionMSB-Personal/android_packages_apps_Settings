@@ -71,8 +71,7 @@ public class DarkModeScheduleSelectorController extends BasePreferenceController
 
     @Override
     public final void updateState(Preference preference) {
-        final boolean batterySaver = mPowerManager.isPowerSaveMode();
-        mPreference.setEnabled(!batterySaver);
+        mPreference.setEnabled(true);
         mCurrentMode = getCurrentMode();
         mPreference.setValueIndex(mCurrentMode);
     }

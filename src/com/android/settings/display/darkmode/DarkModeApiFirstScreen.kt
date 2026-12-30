@@ -52,18 +52,7 @@ class DarkModeApiFirstScreen :
     init {
         flag { Flags.catalystMigration26q2() }
         preconditions(R.string.api_dark_theme_screen_preconditions) {
-            val isScreenPrecondition =
-                if (AccFlags.allowToEnterDarkThemeSettingsWhenBatterySaver()) true
-                else !context.isPowerSaveMode()
-            if (isScreenPrecondition) {
-                Allowed
-            } else {
-                InvalidPreference(
-                    otherPreferenceScreenKey = BatterySaverScreen.KEY,
-                    otherPreferenceKey = "battery_saver",
-                    reason = R.string.api_dark_theme_screen_invalid_preference,
-                )
-            }
+            Allowed
         }
         preference(
             key = RADIO_PREFERENCE_KEY,
@@ -144,15 +133,7 @@ class DarkModeApiFirstScreen :
 
             set {
                 preconditions(R.string.dark_theme_power_saver_precondition) {
-                    if (!context.isPowerSaveMode()) {
-                        Allowed
-                    } else {
-                        InvalidPreference(
-                            otherPreferenceScreenKey = BatterySaverScreen.KEY,
-                            otherPreferenceKey = BatterySaverPreference.KEY,
-                            reason = R.string.api_dark_theme_screen_invalid_preference,
-                        )
-                    }
+                    Allowed
                 }
                 execute { value ->
                     val uiModeManager = context.getSystemService(UiModeManager::class.java)
@@ -195,15 +176,7 @@ class DarkModeApiFirstScreen :
 
             set {
                 preconditions(R.string.dark_theme_power_saver_precondition) {
-                    if (!context.isPowerSaveMode()) {
-                        Allowed
-                    } else {
-                        InvalidPreference(
-                            otherPreferenceScreenKey = BatterySaverScreen.KEY,
-                            otherPreferenceKey = BatterySaverPreference.KEY,
-                            reason = R.string.api_dark_theme_screen_invalid_preference,
-                        )
-                    }
+                    Allowed
                 }
 
                 execute { value ->

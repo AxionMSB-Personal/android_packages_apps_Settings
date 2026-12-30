@@ -48,12 +48,10 @@ public class DarkModePreference extends PrimarySwitchPreference {
             Context context = getContext();
             mDarkModeObserver = new DarkModeObserver(context);
             Runnable callback = () -> {
-                PowerManager powerManager = context.getSystemService(PowerManager.class);
-                final boolean batterySaver = powerManager.isPowerSaveMode();
                 final boolean active = (context.getResources().getConfiguration().uiMode
                         & Configuration.UI_MODE_NIGHT_YES) != 0;
-                setSwitchEnabled(!batterySaver);
-                updateSummary(batterySaver, active);
+                setSwitchEnabled(true);
+                updateSummary(false, active);
             };
             mDarkModeObserver.subscribe(callback);
         }
